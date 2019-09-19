@@ -25,3 +25,7 @@ The processing step consists of four phases:
 4. Click on the features to measure. If there are different types of features that you'd like to consider separate, currently only three different features are supported and you can specify them by which type of mouse click you use. Left = red, right = green, middle = blue. 
 
 <img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/machine_learning_example_graphic.png" width="816" height="700"></img>
+
+### Output files
+#### Shapes
+#### Lightness
