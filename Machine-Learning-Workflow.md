@@ -4,8 +4,17 @@
 3. Convert to Lab, split channels, and find L
 4. Threshold the image to get the feature mask and save it
 5. Train naive Bayes or SVM using ML_CREATE specifying classifier type
+```bash
+PhenotyperCV -m=ML_CREATE -method=bayes -i=input_image.png -b=labeled_image.png -class=output_bayes_classifier.yaml
+```
 6. Check the classifier prediction using either ML_PRED specifying classifier type
+```bash
+PhenotyperCV -m=ML_PRED -method=bayes -i=input_image.png -class=input_bayes_classifier.yaml
+```
 7. If prediction is satisfactory, process images using ML_PROC specifying classifier type
+```bash 
+PhenotyperCV -m=ML_PROC -method=bayes -i=test_combine.png -class=input_bayes_classifier.yaml -size=8 -s=shapes.txt -c=gray.txt
+```
 
 <img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/machine_learning_graphic.png" width="816" height="250"></img>
 
