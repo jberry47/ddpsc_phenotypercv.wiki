@@ -21,3 +21,11 @@ This program has multiple features that are selected for using `-m` flag indicat
 * **ML_PRED** - Uses provided classifier to predict features in input image
 * **ML_STAT** - Outputs classifier statistics from labeled image and classifier input
 * **ML_PROC** - Takes classifier and input image and outputs measurements of objects within user selected regions
+
+### Workflows
+These modes are meant to come together and perform specific tasks. Many of them are designed to work with the Bellweather Phenotyping Facility at Danforth Plant Science Center. 
+
+Current workflows are described here: 
+* [Bellweather Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Bellweather-Workflows)
+* [ChArUco Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/ChArUco-Workflow)
+* [Machine Learning Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Machine-Learning-Workflow)
