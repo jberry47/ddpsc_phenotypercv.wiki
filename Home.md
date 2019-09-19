@@ -1,6 +1,6 @@
-<img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/raw.png" width="33%"></img>
-<img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/mask.png" width="33%"></img>
-<img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/classified.png" width="33%"></img>
+<img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/raw.png" width="25%"></img>
+<img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/mask.png" width="25%"></img>
+<img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/classified.png" width="25%"></img>
 
 
 # DDPSC PhenotyperCV
