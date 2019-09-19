@@ -4,9 +4,16 @@
 
 
 # DDPSC PhenotyperCV
-This program has multiple features that are selected for using `-m` flag indicating the "mode" you'd like execute. As development continues, new modes will become available to expand the use of this program to problems outside the framework of Bellweather platform. Current modes are listed here and futher information can be found using the `-h` flag. 
+This program has multiple features that are selected for using `-m` flag indicating the "mode" you'd like execute. As development continues, new modes will become available to expand the use of this program to problems outside the framework of Bellweather platform.
+
+### Workflows
+Current workflows are described here: 
+* [Bellweather Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Bellweather-Workflows)
+* [ChArUco Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/ChArUco-Workflow)
+* [Machine Learning Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Machine-Learning-Workflow)
 
 ### Modes
+Current modes are listed here and futher information can be found using the `-h` flag. 
 * **VIS** - Segment and measure plant in RGB images
 * **VIS_CH** - Color correct, segment, and measure plant in RGB images
 * **VIS_CH_CHECK** - Color correct, and output image for viewing
@@ -21,11 +28,3 @@ This program has multiple features that are selected for using `-m` flag indicat
 * **ML_PRED** - Uses provided classifier to predict features in input image
 * **ML_STAT** - Outputs classifier statistics from labeled image and classifier input
 * **ML_PROC** - Takes classifier and input image and outputs measurements of objects within user selected regions
-
-### Workflows
-These modes are meant to come together and perform specific tasks. Many of them are designed to work with the Bellweather Phenotyping Facility at Danforth Plant Science Center. 
-
-Current workflows are described here: 
-* [Bellweather Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Bellweather-Workflows)
-* [ChArUco Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/ChArUco-Workflow)
-* [Machine Learning Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Machine-Learning-Workflow)
