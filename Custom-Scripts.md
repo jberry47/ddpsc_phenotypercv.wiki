@@ -42,3 +42,29 @@ int main(int argc, char *argv[]){
      imwrite("clahe_corrected.png",CLAHE_corrected);
 }
 ```
+And make a cmake list file so all the libraries can be linked easily and properly. 
+#### CMakeLists.txt
+```CMAKE
+cmake_minimum_required (VERSION 2.6)
+set (CMAKE_CXX_STANDARD 11)
+set (CMAKE_CXX_FLAGS -Wno-c++11-narrowing)
+
+project (your_project)
+
+find_package( OpenCV REQUIRED )
+find_package (Eigen3 REQUIRED NO_MODULE)
+include_directories( ${OpenCV_INCLUDE_DIRS} )
+
+include_directories(path/to/phenotypercv/include)
+file(GLOB SOURCES "path/to/phenotypercv/src/*.cpp")
+add_executable(your_project ${SOURCES})
+target_link_libraries( your_project ${OpenCV_LIBS} )
+```
+Then in directory of your source and cmake file
+```bash
+mkdir build
+cmake ..
+make
+```
+
+To see all the different functions that are already made, please see the [header](Header-Files) files for a full list of what each header file contains. Again full documentation is coming but for now you just have to look. 
