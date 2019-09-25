@@ -78,17 +78,6 @@ float calcBC(Vec3b pixel,Ptr<SVM> bc);
 
 #### miscellaneous.h
 ```C++
-extern int roi_size;
-extern Mat src, src1, dst, selMat,gray;
-extern int counter;
-extern vector<float> grays;
-
-extern int threshold_value;
-extern int threshold_type;
-extern int max_value;
-extern int max_type;
-extern int max_BINARY_value;
-
 void split(const string& s, char c, vector<string>& v);
 void onMouse( int event, int x, int y, int f, void* );
 void kMouse( int event, int x, int y, int f, void* );
