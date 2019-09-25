@@ -28,7 +28,13 @@ using namespace std;
 using namespace Eigen;
 using namespace ximgproc;
 
+const char* keys =
+     "{i||Input image}"
+}
+
 int main(int argc, char *argv[]){
+     CommandLineParser parser(argc, argv, keys);
+
      //-- Insert your custom workflow here --
      //-- this is just an example --
      Mat inputImage = imread(parser.get<string>("i"));
