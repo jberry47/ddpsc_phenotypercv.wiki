@@ -49,7 +49,7 @@ And make a cmake list file so all the libraries can be linked easily and properl
 # Should only have to modify these three lines
 #-----------------------------------------------------------------------------------------------
 set(Project_name your_project)
-set(PhenotyperCV_dir "/home/jberry/cuda-workspace/PhenotyperCV/src")
+set(PhenotyperCV_dir "/path/to/ddpsc_phenotypercv")
 set(your_file "main.cpp")
 #-----------------------------------------------------------------------------------------------
 
