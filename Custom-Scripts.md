@@ -74,7 +74,7 @@ target_link_libraries( ${Project_name} ${OpenCV_LIBS} )
 
 Then in the directory of your source and cmake files
 ```bash
-mkdir build
+mkdir build && cd build
 cmake ..
 make
 ```
