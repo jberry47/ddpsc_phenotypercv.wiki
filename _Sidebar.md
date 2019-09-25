@@ -6,4 +6,8 @@
 
 #### [ChArUco Workflows](ChArUco-Workflow)
 
+# Customize
+
 #### [Custom Scripts](Custom-Scripts)
+
+#### [Header Files](Header-Files)
