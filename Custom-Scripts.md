@@ -43,7 +43,7 @@ int main(int argc, char *argv[]){
      imwrite("clahe_corrected.png",CLAHE_corrected);
 }
 ```
-And make a cmake list file so all the libraries can be linked easily and properly. 
+ 
 #### CMakeLists.txt
 ```CMAKE
 # Should only have to modify these three lines
@@ -71,7 +71,8 @@ add_executable(${Project_name} ${your_file} ${SOURCES})
 
 target_link_libraries( ${Project_name} ${OpenCV_LIBS} )
 ```
-Then in directory of your source and cmake file
+
+Then in the directory of your source and cmake files
 ```bash
 mkdir build
 cmake ..
