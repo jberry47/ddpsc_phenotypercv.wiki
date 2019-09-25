@@ -28,8 +28,9 @@ using namespace std;
 using namespace Eigen;
 using namespace ximgproc;
 
+namespace {
 const char* keys =
-     "{i||Input image}"
+     "{i||Input image}";
 }
 
 int main(int argc, char *argv[]){
@@ -45,20 +46,30 @@ int main(int argc, char *argv[]){
 And make a cmake list file so all the libraries can be linked easily and properly. 
 #### CMakeLists.txt
 ```CMAKE
+# Should only have to modify these three lines
+#-----------------------------------------------------------------------------------------------
+set(Project_name your_project)
+set(PhenotyperCV_dir "/home/jberry/cuda-workspace/PhenotyperCV/src")
+set(your_file "main.cpp")
+#-----------------------------------------------------------------------------------------------
+
+project (${Project_name})
 cmake_minimum_required (VERSION 2.6)
 set (CMAKE_CXX_STANDARD 11)
-set (CMAKE_CXX_FLAGS -Wno-c++11-narrowing)
-
-project (your_project)
+set (CMAKE_CXX_FLAGS -Wno-narrowing)
 
 find_package( OpenCV REQUIRED )
 find_package (Eigen3 REQUIRED NO_MODULE)
 include_directories( ${OpenCV_INCLUDE_DIRS} )
 
-include_directories(path/to/phenotypercv/include)
-file(GLOB SOURCES "path/to/phenotypercv/src/*.cpp")
-add_executable(your_project ${SOURCES})
-target_link_libraries( your_project ${OpenCV_LIBS} )
+include_directories(${PhenotyperCV_dir}/include)
+file(GLOB SOURCES "${PhenotyperCV_dir}/src/*.cpp")
+get_filename_component(full_path_test_cpp ${PhenotyperCV_dir}/src/phenotypercv.cpp ABSOLUTE)
+list(REMOVE_ITEM SOURCES "${full_path_test_cpp}")
+
+add_executable(${Project_name} ${your_file} ${SOURCES})
+
+target_link_libraries( ${Project_name} ${OpenCV_LIBS} )
 ```
 Then in directory of your source and cmake file
 ```bash
