@@ -4,7 +4,7 @@
 
 
 # DDPSC PhenotyperCV
-This program has multiple features that are selected for using `-m` flag indicating the "mode" you'd like execute. As development continues, new modes will become available to expand the use of this program to problems outside the framework of Bellweather platform.
+The executable that comes with this library has multiple features that are selected for using `-m` flag indicating the "mode" you'd like execute. 
 
 ### Workflows
 Current workflows are described here: 
@@ -28,3 +28,6 @@ Current modes are listed here and futher information can be found using the `-h`
 * **ML_PRED** - Uses provided classifier to predict features in input image
 * **ML_STAT** - Outputs classifier statistics from labeled image and classifier input
 * **ML_PROC** - Takes classifier and input image and outputs measurements of objects within user selected regions
+
+### Write your own
+This is a header-only library so it is very simple to use the functions that are driving the workflows described above. An example source file, cmake file, and commands to build your own custom executable can be found in the [custom scripts](Custom-Scripts) section. 
