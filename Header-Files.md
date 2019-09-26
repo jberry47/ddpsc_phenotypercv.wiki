@@ -60,13 +60,7 @@ vector<vector<double> > get_leaf_info(Mat classified_skel, Mat filled_mask);
 
 #### spatial_calibration.h
 ```C++
-Mat find_endpoints(Mat input);
-Mat find_branchpoints(Mat input);
-Mat length_filter(Mat input, int size);
-Mat prune(Mat input, int size);
-Mat segment_skeleton(Mat input, bool colored=false);
-Mat find_leaves(Mat skel, Mat tips);
-Mat add_stem(Mat classified_skel, Mat full_skel);
-Mat fill_mask(Mat mask, Mat classified_in);
-vector<vector<double> > get_leaf_info(Mat classified_skel, Mat filled_mask);
+void saveCameraParams(const string &filename, Size imageSize,const Mat &cameraMatrix, const Mat &distCoeffs);
+void charuco_calibrate(string outfile, string calib_imgs, int dict_id, int nx, int ny, float mw, float aw);
+Mat charuco_estimate(Mat inputImage, string calib_file, Ptr<aruco::Dictionary> dictionary, Ptr<cv::aruco::CharucoBoard> board);
 ```
