@@ -4,7 +4,7 @@
 
 
 # DDPSC PhenotyperCV
-The executable that comes with this library has multiple features that are selected for using `-m` flag indicating the "mode" you'd like execute. 
+The source file that comes with this library has multiple workflows that are executed in a series of routines that are selected for using `-m` flag indicating the "mode" you'd like run. 
 
 ### Workflows
 Current workflows are described here: 
