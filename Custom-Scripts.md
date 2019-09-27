@@ -1,32 +1,10 @@
 ### Custom Scripts
 
-It is possible to create your own workflow using the functions that come with PhenotyperCV if you are familiar with C++. The functions that make up PhenotyperCV exist in separate header files so in order to access them, all you have to do is add the includes to your source file and link the files when compiling. For instance if you'd like to combine parts of the ChArUco workflow with parts of the machine learning workflow, you can do that in a custom workflow. Full disclosure, I do not have documentation for the individual functions (yet). You will need to look at the header files and determine the proper parameters. An example of a custom source file, cmake file, and commands to link all the headers is here. 
+It is possible to create your own workflow using the functions that come with PhenotyperCV if you are familiar with C++. The functions that make up PhenotyperCV exist in header files so all you have to do is add a single include `#include <phenotypercv.h>` to your source file and link the files when compiling. For instance if you'd like to combine parts of the ChArUco workflow with parts of the machine learning workflow, you can do that in a custom workflow. Full disclosure, I do not have documentation for the individual functions (yet). You will need to look at the header files and determine the proper parameters. An example of a custom source file, cmake file, and commands to link all the headers is here. 
 
 #### main.cpp
 ```C++
-#include <opencv2/opencv.hpp>
-#include "opencv2/ximgproc.hpp"
-#include <opencv2/aruco/charuco.hpp>
-#include <opencv2/ml.hpp>
-#include <iostream>
-#include <fstream>
-#include <stdio.h>
-#include <string>
-#include <math.h>
-#include <Eigen/Dense>
-
-#include <morphology.h>
-#include <spatial_calibration.h>
-#include <color_calibration.h>
-#include <feature_extraction.h>
-#include <miscellaneous.h>
-#include <machine_learning.h>
-
-using namespace cv;
-using namespace cv::ml;
-using namespace std;
-using namespace Eigen;
-using namespace ximgproc;
+#include <phenotypercv.h>
 
 namespace {
 const char* keys =
