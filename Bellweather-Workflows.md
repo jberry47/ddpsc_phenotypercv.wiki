@@ -44,6 +44,13 @@ PhenotyperCV -m=NIR -i=input_image.png -b=average_images.png -c=nir_gray.txt
 In both the VIS and VIS_CH, the plant is segmented using the following protocol: 
 <img src="https://github.com/jberry47/ddpsc_phenotypercv/blob/master/www/pheno3_segmentation.png"></img>
 
+### Parallel Processing
+Since the Bellweather facility produces upwards of 50-60 thousand images in an short experiment, it's a good idea to process the images in parallel. I recommend using [GNU Parallel](http://dx.doi.org/10.5281/zenodo.16303) to do the processing and it's done easily in the following manner. 
+```bash
+find Images/ -name "VIS_SV*" | parallel --bar -P8 ~/cuda-workspace/PhenotyperCV/Debug/PhenotyperCV -m=VIS_CH -i={} -b=average_images.png -s=shapes.txt -c=color.txt -d=leaves.txt
+```
+This is only an example of using VIS_CH workflow but this works just as well with any other workflow including custom workflows. 
+
 ### Output files
 #### Shapes
 > VIS_SV_0_z1_h1_g0_e65_v500_new_145496_0.png 78513 448624 0.175008 13860.8 673 1282 1407.28 584.593 21 1998.52 1499.91 2606.46 1262.9 164.149 1.01536 0.0051354 0.484527 2.06387 1.46097 0 -0.100173
