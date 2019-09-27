@@ -47,7 +47,7 @@ In both the VIS and VIS_CH, the plant is segmented using the following protocol:
 ### Parallel Processing
 Since the Bellweather facility produces upwards of 50-60 thousand images in an short experiment, it's a good idea to process the images in parallel. I recommend using [GNU Parallel](http://dx.doi.org/10.5281/zenodo.16303) to do the processing and it's done easily in the following manner. 
 ```bash
-find Images/ -name "VIS_SV*" | parallel --bar -P8 ~/cuda-workspace/PhenotyperCV/Debug/PhenotyperCV -m=VIS_CH -i={} -b=average_images.png -s=shapes.txt -c=color.txt -d=leaves.txt
+find Images/ -name "VIS_SV*" | parallel --bar -P8 PhenotyperCV -m=VIS_CH -i={} -b=average_images.png -s=shapes.txt -c=color.txt -d=leaves.txt
 ```
 This is only an example of using VIS_CH workflow but this works just as well with any other workflow including custom workflows. 
 
