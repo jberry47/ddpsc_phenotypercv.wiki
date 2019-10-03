@@ -4,9 +4,9 @@
 
 #### [Bellweather Workflows](Bellweather-Workflows)
 
-#### [Machine Learning Workflows](Machine-Learning-Workflow)
+#### [Machine Learning Workflow](Machine-Learning-Workflow)
 
-#### [ChArUco Workflows](ChArUco-Workflow)
+#### [ChArUco Workflow](ChArUco-Workflow)
 
 # Customize
 
