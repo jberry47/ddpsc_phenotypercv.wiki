@@ -14,11 +14,11 @@ const char* keys =
 int main(int argc, char *argv[]){
      CommandLineParser parser(argc, argv, keys);
 
-     //-- Insert your custom workflow here --
-     //-- this is just an example --
+     //-- EXAMPLE OF CUSTOM WORKFLOW --
      Mat inputImage = imread(parser.get<string>("i"));
      Mat CLAHE_corrected = CLAHE_correct_rgb(inputImage);
      imwrite("clahe_corrected.png",CLAHE_corrected);
+     //-- END EXAMPLE --
 
      return(0);
 }
