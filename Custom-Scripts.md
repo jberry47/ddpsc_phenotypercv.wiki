@@ -19,6 +19,8 @@ int main(int argc, char *argv[]){
      Mat inputImage = imread(parser.get<string>("i"));
      Mat CLAHE_corrected = CLAHE_correct_rgb(inputImage);
      imwrite("clahe_corrected.png",CLAHE_corrected);
+
+     return(0);
 }
 ```
  
