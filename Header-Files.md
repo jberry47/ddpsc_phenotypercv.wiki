@@ -16,8 +16,10 @@ Mat grayCorrect(Mat img);
 #### feature_extraction.h
 ```C++
 float get_fd(Mat mask);
-vector<double> get_shapes(vector<Point> cc,Mat mask);
+vector<double> get_shapes(vector<Point> cc,Mat mask); 
+void write_shapes(vector<double> shapes_data, string iname, string fname);
 Mat get_color(Mat img,Mat mask);
+void write_hist(Mat hue_data, string iname, string fname);
 Mat get_nir(Mat img,Mat mask);
 int is_oof(Mat img);
 vector<Point> keep_roi(Mat img,Point tl, Point br, Mat &mask);
@@ -56,6 +58,7 @@ Mat find_leaves(Mat skel, Mat tips);
 Mat add_stem(Mat classified_skel, Mat full_skel);
 Mat fill_mask(Mat mask, Mat classified_in);
 vector<vector<double> > get_leaf_info(Mat classified_skel, Mat filled_mask);
+void write_leaves(vector<vector<double> > leaf_data,string iname,string fname);
 ```
 
 #### spatial_calibration.h
