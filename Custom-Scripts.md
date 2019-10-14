@@ -49,11 +49,6 @@ target_link_libraries(${Project_name} ${OpenCV_LIBS} ${ZBAR_LIBRARIES})
 
 Then in the directory of your source and cmake files
 ```bash
-mkdir custom && cd custom
-touch main.cpp
-#edit your source file(s) with whatever editor you wish
-touch CMakeLists.txt
-#copy and paste the above file and make the required edits
 mkdir build && cd build
 cmake ..
 make
