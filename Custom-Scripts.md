@@ -27,11 +27,11 @@ int main(int argc, char *argv[]){
 #### CMakeLists.txt
 ```CMAKE
 # Should only have to modify these three lines
-#-----------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------
 set(Project_name your_project)
 set(PhenotyperCV_dir "/path/to/ddpsc_phenotypercv")
 set(your_file "main.cpp")
-#-----------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------
 
 project (${Project_name})
 cmake_minimum_required (VERSION 2.6)
