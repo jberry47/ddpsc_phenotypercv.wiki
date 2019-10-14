@@ -1,6 +1,7 @@
 ### Custom Scripts
 
 It is possible to create your own workflow using the functions that come with PhenotyperCV if you are familiar with C++. The functions that make up PhenotyperCV exist in header files so all you have to do is add a single include `#include <phenotypercv.h>` to your source file and link the files when compiling. For instance if you'd like to combine parts of the ChArUco workflow with parts of the machine learning workflow, you can do that in a custom workflow. Full disclosure, I do not have documentation for the individual functions (yet). You will need to look at the header files and determine the proper parameters. An example of a custom source file, cmake file, and commands to link all the headers is here. 
+#### Setup
 
 #### main.cpp
 ```C++
@@ -49,6 +50,11 @@ target_link_libraries(${Project_name} ${OpenCV_LIBS} ${ZBAR_LIBRARIES})
 
 Then in the directory of your source and cmake files
 ```bash
+mkdir custom && cd custom
+touch main.cpp
+#edit your source file(s) with whatever editor you wish
+touch CMakeLists.txt
+#copy and paste the above file and make the required edits
 mkdir build && cd build
 cmake ..
 make
