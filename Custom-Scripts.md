@@ -8,19 +8,60 @@ It is possible to create your own workflow using the functions that come with Ph
 
 namespace {
 const char* keys =
-     "{i||Input image}";
+    "{i||Input image}"
+    "{s||Shapes file}"
+    "{debug||debug}";
 }
 
 int main(int argc, char *argv[]){
-     CommandLineParser parser(argc, argv, keys);
+    CommandLineParser parser(argc, argv, keys);
 
-     //---------- EXAMPLE OF CUSTOM WORKFLOW ------------
-     Mat inputImage = imread(parser.get<string>("i"));
-     Mat CLAHE_corrected = CLAHE_correct_rgb(inputImage);
-     imwrite("clahe_corrected.png",CLAHE_corrected);
-     //----------------- END EXAMPLE --------------------
+    //---------- EXAMPLE OF CUSTOM WORKFLOW ------------
+    Mat inputImage = imread(parser.get<string>("i"));
+    
+    //-- Convert to Lab colorspace
+    Mat lab;
+    cvtColor(inputImage, lab, cv::COLOR_BGR2Lab);
+    vector<Mat> split_lab;
+    split(lab, split_lab);
+    
+    //-- Threshold b-channel
+    Mat b_thresh1;
+    inRange(split_lab[2],100,255,b_thresh1);
 
-     return(0);
+    //-- Threshold l-channel	 
+    Mat l_thresh1;
+    inRange(split_lab[0],49,142,l_thresh1);
+
+    //-- Logical AND
+    Mat mask1 = b_thresh1 & l_thresh1;
+
+    //-- Erode then dilate by 1
+    Mat mask1_er;
+    erode(mask1,mask1_er, Mat()f, Point(-1, -1), 1, 1, 1);
+    Mat mask1_dil;
+    dilate(mask1_er,mask1_dil, Mat(), Point(-1, -1), 1, 1, 1);
+
+    //-- ROI inclusion     
+    Mat mask1_roi;
+    vector<Point> cc_mask1 = keep_roi(mask1_dil,Point(1472,268),Point(3540,2632),mask1_roi);
+
+    //-- Getting and writing shapes data    
+    vector<double> shapes_data = get_shapes(cc_mask1,mask1_roi);
+    write_shapes(shapes_data,parser.get<string>("i"),parser.get<string>("s"));
+
+    //-- If desired, write out mask     
+    if(parser.has("debug")){
+    	vector<string> sub_str;
+	const string full_str = string(parser.get<string>("i"));
+	char del = '.';
+	split(full_str,del,sub_str);
+	string new_name = sub_str[0]+"_mask.png";
+	imwrite(new_name,mask1_roi);
+    }
+    //----------------- END EXAMPLE --------------------
+
+    return(0);
 }
 ```
  
