@@ -10,6 +10,7 @@ namespace {
 const char* keys =
     "{i||Input image}"
     "{s||Shapes file}"
+    "{l||Leaves file}"
     "{debug||debug}";
 }
 
@@ -25,32 +26,32 @@ int main(int argc, char *argv[]){
     vector<Mat> split_lab;
     split(lab, split_lab);
     
-    //-- Threshold b-channel
+    //-- Threshold b-channel    
     Mat b_thresh1;
-    inRange(split_lab[2],100,255,b_thresh1);
-
-    //-- Threshold l-channel	 
+    inRange(split_lab[2],133,255,b_thresh1);
+    
+    //-- Threshold l-channel
     Mat l_thresh1;
-    inRange(split_lab[0],49,142,l_thresh1);
+    inRange(split_lab[0],52,128,l_thresh1);
 
     //-- Logical AND
     Mat mask1 = b_thresh1 & l_thresh1;
 
     //-- Erode then dilate by 1
     Mat mask1_er;
-    erode(mask1,mask1_er, Mat()f, Point(-1, -1), 1, 1, 1);
+    erode(mask1,mask1_er, Mat(), Point(-1, -1), 1, 1, 1);
     Mat mask1_dil;
     dilate(mask1_er,mask1_dil, Mat(), Point(-1, -1), 1, 1, 1);
-
-    //-- ROI inclusion     
+    
+    //-- ROI inclusion
     Mat mask1_roi;
-    vector<Point> cc_mask1 = keep_roi(mask1_dil,Point(1472,268),Point(3540,2632),mask1_roi);
-
-    //-- Getting and writing shapes data    
+    vector<Point> cc_mask1 = keep_roi(mask1_dil,Point(1908,1712),Point(3228,2600),mask1_roi);
+        
+    //-- Getting and writing shapes data
     vector<double> shapes_data = get_shapes(cc_mask1,mask1_roi);
     write_shapes(shapes_data,parser.get<string>("i"),parser.get<string>("s"));
 
-    //-- If desired, write out mask     
+    //-- If desired, write out mask
     if(parser.has("debug")){
     	vector<string> sub_str;
 	const string full_str = string(parser.get<string>("i"));
@@ -59,6 +60,61 @@ int main(int argc, char *argv[]){
 	string new_name = sub_str[0]+"_mask.png";
 	imwrite(new_name,mask1_roi);
     }
+	
+    //-- If desired, segmenting leaves from stem
+    if(parser.has("l")){
+        //-- Dilate mask
+        Mat dil;
+	dilate(mask1_roi, dil, Mat(), Point(-1, -1), 1, 1, 1);
+
+        //-- Thinning
+	Mat skel;
+	ximgproc::thinning(dil,skel,THINNING_ZHANGSUEN);
+
+        //-- Length filter #1 
+	Mat skel_filt0 = length_filter(skel,50);
+
+        //-- Prune skeleton 
+        Mat pruned = prune(skel_filt0,5);
+
+        //-- Break skeleton into pieces
+	Mat seg_skel = segment_skeleton(pruned);
+
+        //-- Find leaf tips
+	Mat tips = find_endpoints(pruned);
+
+        //-- Remove bad tips
+	Mat no_tips = Mat::zeros(inputImage.size(),pruned.type());
+	rectangle(no_tips,Point(2478,2568),Point(2591,2654),255,cv::FILLED);
+	tips = tips -(tips & no_tips);
+
+        //-- Length filter #2 
+	Mat skel_filt1 = length_filter(seg_skel,12);
+
+        //-- Identify leaf blades
+	Mat leaves = find_leaves(skel_filt1,tips);
+
+        //-- Anything not-leaf becomes stem
+	Mat classified = add_stem(leaves,pruned);
+
+        //-- Fill original mask with classification
+	Mat filled_mask = fill_mask(dil,classified);
+    
+        //-- Getting and writing shapes data
+	vector<vector<double> > leaf_data = get_leaf_info(classified,filled_mask);
+	write_leaves(leaf_data,parser.get<string>("i"),parser.get<string>("l"));
+    
+        //-- If desired, write out filled mask
+	if(parser.has("debug")){
+            vector<string> sub_str;
+    	    const string full_str = string(parser.get<string>("i"));
+    	    char del = '.';
+    	    split(full_str,del,sub_str);
+    	    string new_name = sub_str[0]+"_filled.png";
+    	    imwrite(new_name,filled_mask);
+	}
+    }
+
     //----------------- END EXAMPLE --------------------
 
     return(0);
