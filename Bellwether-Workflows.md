@@ -1,4 +1,4 @@
-### Bellweather Workflows
+### Bellwether Workflows
 #### VIS_CH Workflow
 1. Average together all the empty pots using AVG_IMGS
 ```bash
