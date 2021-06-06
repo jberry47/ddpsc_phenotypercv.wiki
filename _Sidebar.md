@@ -2,7 +2,7 @@
 
 # Workflows
 
-#### [Bellweather Workflows](Bellweather-Workflows)
+#### [Bellwether Workflows](Bellweather-Workflows)
 
 #### [Machine Learning Workflow](Machine-Learning-Workflow)
 
