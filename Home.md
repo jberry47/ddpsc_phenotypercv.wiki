@@ -8,7 +8,7 @@ The source file that comes with this library has multiple workflows that are exe
 
 ### Workflows
 Current workflows are described here: 
-* [Bellweather Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Bellweather-Workflows)
+* [Bellwether Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Bellwether-Workflows)
 * [ChArUco Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/ChArUco-Workflow)
 * [Machine Learning Workflow](https://github.com/jberry47/ddpsc_phenotypercv/wiki/Machine-Learning-Workflow)
 
